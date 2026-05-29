@@ -128,3 +128,11 @@ CareConnect features a beautiful **WebRTC Video Consultation Room Simulator** on
 - `GET /api/admin/stats` — Admin dashboard KPIs and Recharts feeds (Admin Only)
 - `POST /api/admin/specialisations` — Inserts new specialty categories (Admin Only)
 - `DELETE /api/admin/specialisations/{id}` — Removes specialty categories (Admin Only)
+
+---
+
+## 📬 Contact & Support
+
+If you have any questions, feedback, or want to connect, feel free to reach out:
+- **Name**: Bhumi
+- **Email**: [bhumiarora2306@gmail.com](mailto:bhumiarora2306@gmail.com)
