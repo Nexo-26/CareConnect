@@ -12,7 +12,8 @@ class AuthController:
     @staticmethod
     def register(db: Session, data: UserRegister):
         # 1. Check duplicate email
-        existing = db.query(User).filter(User.email == data.email).first()
+        email_lower = data.email.lower().strip()
+        existing = db.query(User).filter(User.email == email_lower).first()
         if existing:
             raise HTTPException(status_code=409, detail="Email is already registered")
 
@@ -20,7 +21,7 @@ class AuthController:
         pwd_hash = hash_password(data.password)
         new_user = User(
             name=data.name,
-            email=data.email,
+            email=email_lower,
             password_hash=pwd_hash,
             phone=data.phone,
             role=data.role
@@ -68,7 +69,8 @@ class AuthController:
 
     @staticmethod
     def login(db: Session, data: UserLogin):
-        user = db.query(User).filter(User.email == data.email, User.is_active == True).first()
+        email_lower = data.email.lower().strip()
+        user = db.query(User).filter(User.email == email_lower, User.is_active == True).first()
         if not user or not verify_password(data.password, user.password_hash):
             raise HTTPException(status_code=401, detail="Invalid email or password")
 
