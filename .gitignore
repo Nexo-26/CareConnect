@@ -1,0 +1,38 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+ENV/
+env/
+
+# Databases & logs
+*.db
+careconnect.db
+test_careconnect.db
+*.log
+
+# Node dependencies and build folders
+node_modules/
+dist/
+build/
+.npm
+.eslintcache
+
+# Environmental configurations and secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
+frontend/.env
+
+# OS-specific
+.DS_Store
+Thumbs.db
